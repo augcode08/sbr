@@ -102,6 +102,28 @@ Checkout    GET CHECKOUT → payment link tied to unique_id
 
 ## 5. Engineering & CI/CD Quality Gate
 
+- **Single Executor:** Execution uses a single executor (Orchestrator off).
 - Every phase/feature must be **fully implemented, executed, and verified** with zero failing checks before moving on to the next feature.
 - All CI/CD checks (linting, type-checking, unit/integration tests, builds, and deploy hooks) must be thoroughly checked and passing before advancing.
 - Changes are committed and pushed to GitHub **only after explicit user permission**.
+
+---
+
+## 6. Data Model
+
+| Table | Key Fields | Notes |
+| :--- | :--- | :--- |
+| `business` | `id`, `unique_id` (unique, immutable), `name`, `business_type`, `city`, `state`, `website`, `created_at` | `unique_id` format `SBR-` + 8 characters from a base32 alphabet. Set once. A DB trigger or constraint blocks updates to it. |
+| `requirement_query` | `id`, `geo`, `business_type`, `created_at` | Each operator query, for reproducibility. |
+| `source` | `id`, `domain`, `kind`, `status` (`allowed`/`blocked`), `rate_limit_seconds`, `notes` | Registry from Section 2.1. |
+| `raw_capture` | `id`, `business_id`, `source_id`, `url`, `kind` (`text`/`image`), `content_ref`, `content_hash`, `fetched_at`, `method`, `retain_until` | Raw content is deleted after `retain_until`. |
+| `business_profile` | `id`, `business_id`, `version`, `data` (JSONB), `model_name`, `created_at` | Versioned. Validated against a Pydantic schema before saving. |
+| `contact` | `id`, `business_id`, `channel` (`email`/`phone`/`whatsapp`), `value`, `is_personal`, `basis`, `source_url` | Unique per `(business, channel, value)`. |
+| `suppression` | `id`, `value_hash`, `reason`, `added_at` | Checked before every send. Stores a hash, not the raw value. |
+| `competitor_research` | `id`, `business_id`, `query_id`, `result` (JSONB), `created_at` | Output of Stage 5. |
+| `research_report` | `id`, `business_id`, `pdf_path`, `created_at` | Output of Stage 6. |
+| `site` | `business_id` (PK), `unique_id` (FK), `profile_version`, `template_id`, `status` (`draft`/`reviewed`/`live`), `url` | `draft` until human review. |
+| `outreach_message` | `id`, `business_id`, `contact_id`, `channel`, `subject`, `body`, `status` (`draft`/`approved`/`sent`/`failed`/`opted_out`), `approved_by`, `approved_at`, `sent_at` | Cannot move to `sent` without `approved_by`. |
+| `checkout_link` | `unique_id` (PK), `provider`, `provider_link_id`, `amount_inr`, `status` | Created when D1 is settled. |
+| `event` | `id`, `business_id`, `type`, `occurred_at`, `meta` (JSONB) | Funnel: `scraped` → `profiled` → `site_built` → `reviewed` → `emailed` → `opened` → `clicked` → `paid`. |
+| `job` | `id`, `type`, `payload` (JSONB), `status`, `attempts`, `run_after`, `locked_at`, `error` | DB-backed queue. |

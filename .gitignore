@@ -3,6 +3,11 @@
 .env.*
 !.env.example
 
+# Raw captures & generated PDFs (never commit)
+raw_store/
+reports/
+*.pdf
+
 # Python
 __pycache__/
 *.py[cod]
