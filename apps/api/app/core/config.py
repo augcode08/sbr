@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://sbr:sbr@localhost:5432/sbr"
     raw_store_path: str = "./raw_store"
     report_store_path: str = "./reports"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
 
 
 settings = Settings()

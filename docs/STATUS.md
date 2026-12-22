@@ -30,7 +30,13 @@
   - [x] Retention job deletes expired captures and files (`test_retention_job_purges_expired_captures_and_files`)
   - [x] No test makes a live network call (`tests/conftest.py` + `test_sockets_are_blocked_in_tests`)
   - [x] Social/listing pages recorded as presence URLs and never fetched (`test_pipeline_captures_dedup_images_and_presence`)
-- [ ] **P4**: Analysis: raw captures to structured business profile
+- [x] **P4**: Analysis: raw captures to structured business profile
+  - [x] Fixture captures produce a valid `BusinessProfile` with evidence IDs (`test_build_returns_valid_profile_with_evidence`)
+  - [x] Profile with a non-null field lacking evidence is rejected (`test_profile_without_evidence_rejected`)
+  - [x] Personal emails and phone numbers are redacted from the prompt (`test_personal_data_redacted_from_prompt`)
+  - [x] Malformed response retried once, then fails with logged error and no partial save (`test_malformed_response_retried_and_fails_cleanly`)
+  - [x] Profile versions are immutable; new run creates version N+1 (`test_profile_versioning_creates_n_plus_1`)
+  - [x] Live Gemini call blocked unless `LLM_LIVE=1` is set (`test_gemini_client_blocked_without_llm_live`)
 - [ ] **M1 Checkpoint**: Manual review of 1 real query output
 
 ## Milestone 2 — Operator and research
