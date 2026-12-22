@@ -1,7 +1,7 @@
 # Session Handoff
 
-- **Phase completed**: P1 — Data model and migrations (14 tables, Alembic `0001_initial`, `unique_id` trigger, repositories, PostgreSQL tests).
-- **Files changed**: `apps/api/app/store/ids.py`, `apps/api/app/store/models.py`, `apps/api/app/store/repositories.py`, `apps/api/alembic.ini`, `apps/api/app/store/alembic/env.py`, `apps/api/app/store/alembic/script.py.mako`, `apps/api/app/store/alembic/versions/0001_initial.py`, `apps/api/tests/test_store.py`, `.github/workflows/ci.yml`, `docs/STATUS.md`, `docs/DECISIONS.md`, `docs/HANDOFF.md`.
-- **Open issues**: None (Docker Desktop + PostgreSQL 16 running locally; CI green).
-- **Next phase**: P2 — Requirement filter, source registry, and compliance gate.
-- **Exact first step for next session**: Open a new conversation, paste the Session Opener and P2 prompt from `docs/PLAN.md` Section 5, and read Section 2 in full before designing `filters/` and `compliance/`.
+- **Phase completed**: P2 — Requirement filter, source registry, and compliance gate (`POST /queries`, `filters/`, `compliance/` at 100% test coverage).
+- **Files changed**: `apps/api/pyproject.toml`, `apps/api/config/business_types.yaml`, `apps/api/config/sources.yaml`, `apps/api/app/store/db.py`, `apps/api/app/main.py`, `apps/api/app/filters/requirements.py`, `apps/api/app/compliance/source_registry.py`, `apps/api/app/compliance/robots.py`, `apps/api/app/compliance/rate_limit.py`, `apps/api/app/compliance/gate.py`, `apps/api/app/compliance/suppression.py`, `apps/api/app/compliance/basis.py`, `apps/api/tests/test_filters.py`, `apps/api/tests/test_compliance.py`, `docs/STATUS.md`, `docs/DECISIONS.md`, `docs/HANDOFF.md`.
+- **Open issues**: P2 changes are verified locally (`22 passed`, 100% `compliance/` coverage) and awaiting permission to commit, tag `p02-compliance-done`, and push to `origin/main`.
+- **Next phase**: P3 — Scraper pipeline (raw capture).
+- **Exact first step for next session**: Commit/push P2 if approved, then open a new conversation with the Session Opener and P3 prompt from `docs/PLAN.md` Section 5 (re-reading Section 2.1 first).

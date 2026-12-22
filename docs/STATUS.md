@@ -15,7 +15,13 @@
   - [x] Test: updating `unique_id` on an existing business fails (`test_updating_business_unique_id_fails`)
   - [x] Test: `new_unique_id()` returns 1,000 unique values in `SBR-<8 base32>` format (`test_new_unique_id_1000_unique_valid_format`)
   - [x] Test: `contact` cannot have a duplicate `(business_id, channel, value)` (`test_duplicate_contact_per_business_channel_value_fails`)
-- [ ] **P2**: Requirement filter, source registry, and compliance gate
+- [x] **P2**: Requirement filter, source registry, and compliance gate
+  - [x] `POST /queries` creates `requirement_query` and returns 422 on invalid geo/type (`tests/test_filters.py`)
+  - [x] Blocked domain (e.g. `linkedin.com`) denied with `blocked_source` (`tests/test_compliance.py::test_check_fetch_decision_table`)
+  - [x] Disallowed `robots.txt` path denied with `robots_disallowed` (`tests/test_compliance.py::test_check_fetch_decision_table`)
+  - [x] Rate limiter spaces per-domain requests ≥5s using fake clock (`tests/test_compliance.py::test_rate_limiter_spaces_requests_by_five_seconds`)
+  - [x] Suppression checks SHA-256 hash without storing raw value (`tests/test_compliance.py::test_suppression_stores_hash_not_raw_value`)
+  - [x] 100% of `compliance/` code paths covered by tests (`pytest --cov=app/compliance` → 165/165 statements, 100%)
 - [ ] **P3**: Scraper pipeline (raw capture)
 - [ ] **P4**: Analysis: raw captures to structured business profile
 - [ ] **M1 Checkpoint**: Manual review of 1 real query output

@@ -1,0 +1,30 @@
+business_types:
+  - ca_firm
+  - dental_clinic
+  - software_agency
+  - diagnostic_lab
+  - law_firm
+  - architectural_firm
+
+indian_states:
+  - Delhi
+  - Gujarat
+  - Karnataka
+  - Maharashtra
+  - Rajasthan
+  - Tamil Nadu
+  - Telangana
+  - Uttar Pradesh
+  - West Bengal
+
+indian_cities:
+  Bengaluru: Karnataka
+  Chennai: Tamil Nadu
+  Delhi: Delhi
+  Hyderabad: Telangana
+  Jaipur: Rajasthan
+  Kolkata: West Bengal
+  Mumbai: Maharashtra
+  Noida: Uttar Pradesh
+  Pune: Maharashtra
+  Surat: Gujarat

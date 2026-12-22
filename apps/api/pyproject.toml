@@ -11,6 +11,7 @@ dependencies = [
     "sqlalchemy>=2.0.35",
     "alembic>=1.13.3",
     "psycopg[binary]>=3.2.3",
+    "pyyaml>=6.0.0",
 ]
 
 [project.optional-dependencies]
@@ -40,6 +41,10 @@ plugins = ["pydantic.mypy"]
 [[tool.mypy.overrides]]
 module = ["tests.*"]
 disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["yaml"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

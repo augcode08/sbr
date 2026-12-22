@@ -1,0 +1,34 @@
+allowed:
+  - domain: mca.gov.in
+    kind: registry
+    rate_limit_seconds: 5
+    notes: MCA21 public company data
+  - domain: gst.gov.in
+    kind: registry
+    rate_limit_seconds: 5
+    notes: GST public search
+  - domain: udyamregistration.gov.in
+    kind: registry
+    rate_limit_seconds: 5
+    notes: Udyam MSME registry
+  - domain: example.in
+    kind: business_website
+    rate_limit_seconds: 5
+    notes: Permitted public business website (also used in fixtures)
+
+blocked:
+  - domain: linkedin.com
+    kind: social
+    notes: Blocked by Section 2.1 (login/TOS)
+  - domain: instagram.com
+    kind: social
+    notes: Blocked by Section 2.1 (login/TOS)
+  - domain: facebook.com
+    kind: social
+    notes: Blocked by Section 2.1 (login/TOS)
+  - domain: twitter.com
+    kind: social
+    notes: Blocked by default
+  - domain: x.com
+    kind: social
+    notes: Blocked by default
