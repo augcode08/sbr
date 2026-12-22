@@ -22,7 +22,14 @@
   - [x] Rate limiter spaces per-domain requests ≥5s using fake clock (`tests/test_compliance.py::test_rate_limiter_spaces_requests_by_five_seconds`)
   - [x] Suppression checks SHA-256 hash without storing raw value (`tests/test_compliance.py::test_suppression_stores_hash_not_raw_value`)
   - [x] 100% of `compliance/` code paths covered by tests (`pytest --cov=app/compliance` → 165/165 statements, 100%)
-- [ ] **P3**: Scraper pipeline (raw capture)
+- [x] **P3**: Scraper pipeline (raw capture)
+  - [x] Recorded HTML fixtures create `raw_capture` rows with `source_url`, `fetched_at`, `method`, `content_hash` (`test_pipeline_captures_dedup_images_and_presence`)
+  - [x] Disallowed URL in fixtures skipped and logged as denied (`test_pipeline_captures_dedup_images_and_presence`)
+  - [x] Re-running on same fixtures does not duplicate captures (`test_pipeline_captures_dedup_images_and_presence`)
+  - [x] Images <200px skipped; duplicate images (`imagehash`) stored once (`test_pipeline_captures_dedup_images_and_presence`)
+  - [x] Retention job deletes expired captures and files (`test_retention_job_purges_expired_captures_and_files`)
+  - [x] No test makes a live network call (`tests/conftest.py` + `test_sockets_are_blocked_in_tests`)
+  - [x] Social/listing pages recorded as presence URLs and never fetched (`test_pipeline_captures_dedup_images_and_presence`)
 - [ ] **P4**: Analysis: raw captures to structured business profile
 - [ ] **M1 Checkpoint**: Manual review of 1 real query output
 

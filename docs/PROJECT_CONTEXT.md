@@ -127,3 +127,19 @@ Checkout    GET CHECKOUT → payment link tied to unique_id
 | `checkout_link` | `unique_id` (PK), `provider`, `provider_link_id`, `amount_inr`, `status` | Created when D1 is settled. |
 | `event` | `id`, `business_id`, `type`, `occurred_at`, `meta` (JSONB) | Funnel: `scraped` → `profiled` → `site_built` → `reviewed` → `emailed` → `opened` → `clicked` → `paid`. |
 | `job` | `id`, `type`, `payload` (JSONB), `status`, `attempts`, `run_after`, `locked_at`, `error` | DB-backed queue. |
+
+---
+
+## 7. Local & CI/CD Pre-Push Verification Protocol
+
+To prevent CI/CD surprises and keep local + remote (`augcode08/sbr`) fully synced across phases:
+
+1. **Packaging check**: Whenever `apps/api/pyproject.toml` or top-level directories under `apps/api/` change, verify `pip install -e ".[dev]"` succeeds cleanly (keep `[tool.setuptools.packages.find] include = ["app*"]` so non-package folders like `config/` do not break flat-layout discovery).
+2. **Local full-stack checks (must all pass before closing a phase)**:
+   - Ensure Docker PostgreSQL 16 (`infra/docker-compose.yml`) is running.
+   - `ruff check app tests`
+   - `python -m mypy app tests`
+   - `alembic upgrade head` → `alembic downgrade base` → `alembic upgrade head` (whenever migrations change)
+   - `RUN_PG_TESTS=1 pytest` (with `--cov=...` when coverage is required)
+3. **Clean working tree**: Never commit `.env`, `.coverage`, `raw_store/`, `reports/`, `*.pdf`, or `SBR_Implementation_Plan.md`.
+4. **Remote sync & CI verification**: Commit, tag, and push to `origin/main` **only after explicit user permission**, then immediately watch the GitHub Actions run (`gh run watch`) and confirm `success` before moving to the next phase.
