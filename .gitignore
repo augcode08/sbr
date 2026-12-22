@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Local reference plan (never push to remote)
+SBR_Implementation_Plan.md
+
 # Raw captures & generated PDFs (never commit)
 raw_store/
 reports/
