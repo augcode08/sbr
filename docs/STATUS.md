@@ -1,8 +1,20 @@
 # Project Status
 
 ## Milestone 1 — Scraper core
-- [ ] **P0**: Bootstrap the project and context files
-- [ ] **P1**: Data model and migrations
+- [x] **P0**: Bootstrap the project and context files
+  - [x] `docker compose -f infra/docker-compose.yml up -d` starts PostgreSQL & API connects (`sbr-postgres` healthy, `alembic` + `pytest` connected)
+  - [x] `GET /health` returns `{"status":"ok"}` (`pytest` → `tests/test_health.py::test_health_returns_ok`, `1 passed`)
+  - [x] `ruff`, `mypy`, `pytest` all pass locally (`ruff check app tests`, `python -m mypy app tests`, `pytest`)
+  - [x] CI workflow passes on push (`gh run watch` → run `51014619271` green on `main`)
+  - [x] `docs/STATUS.md` lists every phase P0–P13
+  - [x] Git repo initialised; P0 commit `c35762f` tagged `p00-bootstrap-done`
+- [x] **P1**: Data model and migrations
+  - [x] `alembic upgrade head` creates all 14 tables on an empty PostgreSQL 16 DB
+  - [x] `alembic downgrade base` removes all 14 tables and trigger cleanly
+  - [x] Test: inserting two businesses with the same `unique_id` fails (`test_duplicate_business_unique_id_fails`)
+  - [x] Test: updating `unique_id` on an existing business fails (`test_updating_business_unique_id_fails`)
+  - [x] Test: `new_unique_id()` returns 1,000 unique values in `SBR-<8 base32>` format (`test_new_unique_id_1000_unique_valid_format`)
+  - [x] Test: `contact` cannot have a duplicate `(business_id, channel, value)` (`test_duplicate_contact_per_business_channel_value_fails`)
 - [ ] **P2**: Requirement filter, source registry, and compliance gate
 - [ ] **P3**: Scraper pipeline (raw capture)
 - [ ] **P4**: Analysis: raw captures to structured business profile

@@ -12,6 +12,9 @@ Record key architectural and compliance decisions (D1–D7 and later) here.
 - **D6 (OPEN)**: Free-tier hosting terms. *(Note: Move to paid tier or confirm terms with Render/Vercel before the first client email goes out.)*
 - **D7 (OPEN)**: Search API for competitor research. *(Pick a search API with a free tier that allows intended use before Phase P6.)*
 
-## Settled Defaults
+## Settled Defaults & Phase Decisions
 
 - **Raw capture retention**: Default 90 days (per DPDP Act 2023 / data minimisation guardrail).
+- **`requires-python = ">=3.10"` in `apps/api/pyproject.toml` (P0)**: Local environment runs Python 3.10.11 while CI runs Python 3.12; `ruff` (`target-version = "py312"`) and `mypy` (`python_version = "3.12"`, `strict = true`) still enforce Python 3.12 compatibility.
+- **Local `SBR_Implementation_Plan.md` untracked (P0)**: Added to `.gitignore` and removed from `origin` per user instruction so the local reference plan is never pushed remotely (`docs/PLAN.md` holds the committed plan).
+- **`RUN_PG_TESTS=1` flag for PostgreSQL integration tests (P1)**: P1 tests use a real PostgreSQL 16 container (never SQLite) and are gated by `RUN_PG_TESTS=1`, which is enabled in CI and local Docker runs.
